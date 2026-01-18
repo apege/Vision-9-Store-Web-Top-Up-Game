@@ -1,0 +1,23 @@
+# Environment variables
+.env
+
+# Backups and Zip files
+*.zip
+*.rar
+*.7z
+Vision9.zip
+
+# Server info
+phpinfo.php
+
+# Project specific
+uploads/*
+!uploads/.gitkeep
+
+# IDE and System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/

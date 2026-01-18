@@ -1,0 +1,16 @@
+RewriteEngine On
+
+# Kalau request file/folder asli, biarkan
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Hilangkan .php di URL (hanya jika file ada)
+RewriteCond %{DOCUMENT_ROOT}/public/$1.php -f
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ public/$1.php [L]
+
+# Semua request lain masuk /public
+RewriteRule ^(.*)$ public/$1 [L,QSA]
+
+# Default index.php
+DirectoryIndex public/index.php
